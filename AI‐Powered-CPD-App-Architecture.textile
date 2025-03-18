@@ -1,0 +1,43 @@
+Backend Framework
+Django
+Preferred for its batteries-included structure, built-in user management, and scalability.
+All app logic will be handled here.
+Django ORM for database connection and query handling.
+AI Analysis
+✅ Azure OpenAI
+Transcription – Handled by Azure Speech for high-accuracy speech-to-text conversion.
+Semantic Analysis – Extract key entities, topics, and sentiment from transcriptions.
+Prompt Engineering – Craft and fine-tune prompts for targeted output using OpenAI.
+RAG (Retrieval-Augmented Generation) –
+Convert transcription and context into embeddings using Azure OpenAI Embeddings.
+Store embeddings in Azure AI Search for similarity search.
+Retrieve and combine relevant context with generated content.
+✅ Other Option: Langchain
+Langchain could be introduced to handle more complex chaining of LLM calls, context memory, and dynamic prompt adjustment.
+Useful for stateful conversations and multi-step reasoning tasks.
+Ideal if considering to migrate to other cloud provider
+Data Storage
+✅ User Data – Azure SQL
+Fully managed relational database service.
+Suitable for storing user profiles, authentication data, and structured app data.
+✅ Transcription Data – Azure SQL
+Store structured text data from transcriptions.
+Indexed for fast lookup and reference.
+✅ Audio/Written (Uploaded Files) – Azure Datalake Storage
+Unstructured data
+✅ Complex JSON or AI Metadata – PostgreSQL
+PostgreSQL supports JSONB for semi-structured data.
+Fast querying and indexing using GIN (Generalized Inverted Index).
+Allows flexible schema handling for AI-generated metadata.
+✅ For RAG (Vector DB) – Azure AI Search & Document Intelligence
+Store embeddings generated from OpenAI models.
+Handles similarity-based search for improved RAG performance.
+State Management
+✅ NgRx
+State management library for Angular
+✅ Redis
+Backend caching layer for high-performance data retrieval.
+Use cases:
+Caching transcription results for faster lookup.
+Storing AI-generated embeddings temporarily for session continuity.
+Managing session state for fast, low-latency retrieval.
